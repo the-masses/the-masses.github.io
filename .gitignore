@@ -3,3 +3,9 @@ _site
 .sass-cache/
 .DS_Store
 .jekyll-cache
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.env*.local
