@@ -45,6 +45,9 @@ interface BibtexEntry {
     image?: string;
     equal?: string;
     note?: string;
+    arxiv?: string;
+    paper?: string;
+    pdf?: string;
   };
 }
 
@@ -63,6 +66,23 @@ function cleanBibText(value?: string): string {
   return value?.replace(/{|}/g, '') || '';
 }
 
+function splitBibTextList(...values: (string | undefined)[]): string[] {
+  return values
+    .flatMap((value) => cleanBibText(value).split(';'))
+    .map((value) => value.trim())
+    .filter(Boolean);
+}
+
+function cleanBibLink(value?: string): string | undefined {
+  const cleaned = cleanBibText(value).trim();
+
+  if (!cleaned) {
+    return undefined;
+  }
+
+  return cleaned;
+}
+
 export default function Publications({ bibtex }: PublicationsProps) {
   const parsed = bibtexParse.toJSON(bibtex) as ParsedBibtex[];
 
@@ -78,6 +98,9 @@ export default function Publications({ bibtex }: PublicationsProps) {
         const venue =
           cleanBibText(item.entryTags.journal) ||
           cleanBibText(item.entryTags.booktitle);
+        const arxivLink = cleanBibLink(item.entryTags.arxiv);
+        const paperLink = cleanBibLink(item.entryTags.paper || item.entryTags.pdf);
+        const notes = splitBibTextList(item.entryTags.note);
 
         return (
           <article
@@ -138,16 +161,18 @@ export default function Publications({ bibtex }: PublicationsProps) {
                     {item.entryTags.year}
                   </span>
                 )}
-                {item.entryTags.note && (
+                {item.entryTags.award && (
                   <span className='ml-2 font-medium text-red-600 dark:text-red-400'>
-                    ({cleanBibText(item.entryTags.note)})
+                    {cleanBibText(item.entryTags.award)}
                   </span>
                 )}
               </div>
 
-              {item.entryTags.award && (
-                <div className='font-medium text-amber-500'>
-                  {item.entryTags.award}
+              {notes.length > 0 && (
+                <div className='flex flex-col gap-1 font-medium text-amber-500'>
+                  {notes.map((note) => (
+                    <div key={`${item.entryKey}-${note}`}>{note}</div>
+                  ))}
                 </div>
               )}
 
@@ -158,6 +183,22 @@ export default function Publications({ bibtex }: PublicationsProps) {
                     className='rounded bg-blue-50 px-2 py-1 text-sm text-blue-600 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300'
                   >
                     Website
+                  </a>
+                )}
+                {arxivLink && (
+                  <a
+                    href={arxivLink}
+                    className='rounded bg-blue-50 px-2 py-1 text-sm text-blue-600 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300'
+                  >
+                    arXiv
+                  </a>
+                )}
+                {paperLink && (
+                  <a
+                    href={paperLink}
+                    className='rounded bg-blue-50 px-2 py-1 text-sm text-blue-600 hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300'
+                  >
+                    Paper
                   </a>
                 )}
                 {item.entryTags.image && (
