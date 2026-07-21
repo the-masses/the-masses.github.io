@@ -8,6 +8,7 @@ export const services: ServiceSection[] = [
     title: "Conference Reviewer",
     items: [
       "Robotics: Science and Systems (RSS)",
+      "Conference on Robot Learning (CoRL)",
       "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
       "IEEE International Conference on Robotics and Automation (ICRA)",
       "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
