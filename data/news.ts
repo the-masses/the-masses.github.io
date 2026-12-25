@@ -7,6 +7,10 @@ export interface NewsItem {
 
 export const news: NewsItem[] = [
   {
+    date: "2026-12-17",
+    title: "Two papers were accepted to ICLR 2027! 🎉",
+  },
+  {
     date: "2026-07-10",
     title: "One paper was accepted to MM 2026! 🎉",
   },
